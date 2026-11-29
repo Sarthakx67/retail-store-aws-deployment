@@ -7,7 +7,7 @@ version: 1.0.0
 dependencies:
   - name: retail-store-cart
     version: 0.0.1
-    repository: "file://charts/cart"
+    repository: "file://charts/cart"  
 
   - name: retail-store-catalog
     version: 0.0.1

@@ -9,7 +9,7 @@ def call(Map config) {
             ).trim()
         }
 
-        else if (config.type == 'go') {
+        else if (config.type == 'go') {  
             version = sh(
                 script: """
                 cd src/${config.service}
