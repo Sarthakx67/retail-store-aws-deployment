@@ -96,17 +96,6 @@ EKS Cluster (retail-store-prod namespace)
         └── Grafana (custom retail store dashboard)
 ```
 
-### Key Design Decisions
-
-| Decision | Why |
-|---|---|
-| Headless service for MySQL and PostgreSQL | StatefulSet pods need stable DNS identity for a replication-ready setup |
-| `tcpSocket` readiness for Catalog | Go service has no Spring Actuator — port binding is a sufficient signal once the init container guarantees MySQL is actually ready |
-| `httpGet /actuator/health/readiness` for Java services | Spring Actuator checks all dependencies (DB, messaging) before returning 200 — prevents traffic routing to pods that are up but not connected |
-| Init container for Catalog | `mysqladmin ping` confirms real MySQL readiness, not just an open TCP socket |
-| `ignoreDifferences` on `/spec/replicas` in ArgoCD | Prevents ArgoCD from fighting the HPA over replica count under load |
-| IRSA for Cart | Eliminates static AWS credentials entirely — IAM role bound to a Kubernetes ServiceAccount via OIDC |
-
 ---
 
 ## Application Walkthrough
